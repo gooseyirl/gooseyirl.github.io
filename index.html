@@ -1,361 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GooseyIRL — Paul Walsh</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪿</text></svg>">
-  <style>
-    :root {
-      --bg: #0f1117;
-      --surface: #1a1d27;
-      --surface-hover: #22263a;
-      --border: #2a2d3e;
-      --accent: #6c8fff;
-      --accent-dim: #3d5199;
-      --text: #e8eaf0;
-      --text-muted: #8b8fa8;
-      --green: #4caf82;
-      --radius: 12px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* ── Header ── */
-    header {
-      padding: 80px 24px 60px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #141828 0%, var(--bg) 100%);
-    }
-
-    .avatar {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: var(--accent-dim);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      margin: 0 auto 24px;
-      border: 2px solid var(--border);
-    }
-
-    header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 8px;
-    }
-
-    header h1 span {
-      color: var(--accent);
-    }
-
-    .tagline {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 20px;
-    }
-
-    .location {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* ── Main ── */
-    main {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 60px 24px;
-    }
-
-    .about {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      margin-bottom: 56px;
-      font-size: 0.97rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-    }
-
-    .about strong { color: var(--text); }
-
-    section h2 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: border-color 0.2s, background 0.2s;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card:hover {
-      border-color: var(--accent-dim);
-      background: var(--surface-hover);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .card-icon {
-      font-size: 1.3rem;
-      width: 40px;
-      text-align: center;
-    }
-
-    .app-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      flex-shrink: 0;
-    }
-
-    .card h3 {
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      flex: 1;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-    }
-
-    .badge {
-      font-size: 0.75rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #1e2a1e;
-      color: var(--green);
-      border: 1px solid #2a4a2a;
-      font-weight: 500;
-    }
-
-    .badge.android { background: #1a2535; color: #3ddc84; border-color: #2a3a5a; }
-    .badge.ios { background: #1f2229; color: #e8eaf0; border-color: #343846; }
-    .badge.web { background: #2a1e35; color: #b06cff; border-color: #3a2a5a; }
-    a.badge {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 32px;
-      padding: 0;
-    }
-    a.badge:hover { opacity: 0.8; text-decoration: none; }
-
-    .icon { width: 18px; height: 18px; display: block; }
-    .badge.android .icon { width: 22px; height: 22px; }
-
-    .card-link {
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      padding: 4px;
-      border-radius: 8px;
-      transition: color 0.2s;
-    }
-    .card-link:hover { color: var(--text); }
-    .card-link .icon { width: 24px; height: 24px; }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 40px 24px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-    }
-
-    @media (max-width: 480px) {
-      header h1 { font-size: 1.5rem; }
-      .projects { grid-template-columns: 1fr; }
-      .about { padding: 20px; }
-    }
-  </style>
-</head>
-<body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GooseyIRL: websites and apps by Paul</title>
+<meta name="description" content="Simple websites and apps by Paul, published under GooseCo: Zen Blocks, The Chancer, Max Out, My Lift Squad and more.">
+<link rel="icon" href="icons/goose.svg" type="image/svg+xml"><script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.setProperty('--d',(i%2)*90+'ms');io.observe(el)})});</script><style>@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/AtkinsonHyperlegibleNext.woff2) format("woff2")}@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/BricolageGrotesque.woff2) format("woff2")}
+:root{--page:#e8ebf0;--card:#f9f9f7;--chip:#e5e9f0;--text:#1c2a40;--muted:#46526a;--accent:#2d4f86;--focus:#c2410c;--hfont:"Bricolage Grotesque","Atkinson Hyperlegible Next",sans-serif}
+.hero{position:relative;overflow:hidden;border-radius:36px;padding:72px 64px 68px;margin:8px 0 64px;color:#f4f6fa;
+ background:radial-gradient(120% 140% at 100% 0%,#4a6fa8 0%,transparent 55%),radial-gradient(90% 120% at 0% 100%,#1f3a66 0%,transparent 60%),#2d4f86;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -36px rgba(29,52,92,.8)}
+.hero:after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px);pointer-events:none}
+.hero h1{font-size:68px;font-weight:800;line-height:1.02;letter-spacing:-.025em;max-width:12ch;position:relative}
+.hero p{font-size:21px;max-width:34em;margin-top:22px;color:#e1e8f3;position:relative}
+.hero .hi{display:inline-block;font:700 16px "Atkinson Hyperlegible Next",sans-serif;background:rgba(255,255,255,.14);border-radius:99px;padding:6px 14px;margin-bottom:22px;position:relative}
+@media(max-width:600px){.hero{padding:44px 26px;border-radius:28px}.hero h1{font-size:44px}.hero p{font-size:18px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font:18px/1.6 "Atkinson Hyperlegible Next",Verdana,Arial,sans-serif;letter-spacing:.02em;word-spacing:.08em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none} ul{list-style:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:-999px;top:12px;background:var(--text);color:#fff;padding:10px 16px;border-radius:10px;z-index:9} .skip:focus{left:16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--hfont);font-weight:800;font-size:22px;letter-spacing:0}
+.goose{width:44px;height:44px;border-radius:14px;box-shadow:0 6px 16px -8px rgba(29,52,92,.6)}
+.navgh{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;color:var(--text)} .navgh:hover{background:var(--chip)} .navgh .i{width:24px;height:24px}
+h1,h2,h3{font-family:var(--hfont);letter-spacing:-.01em}
+h2{font-size:28px;font-weight:800;margin:0 0 22px;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:24px}
+.card article{height:100%;background:var(--card);border-radius:28px;padding:30px;display:flex;flex-direction:column;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(36,58,96,.08),0 2px 4px rgba(36,58,96,.04),0 16px 36px -22px rgba(36,58,96,.4)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.ai{width:72px;height:72px;border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 8px 18px -10px rgba(20,40,80,.55)}
+.glyph{display:flex;align-items:center;justify-content:center;background:var(--chip);font-size:36px}
+.gh{color:var(--muted);width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;margin:-6px -8px 0 0} .gh:hover{background:var(--chip);color:var(--text)} .gh .i{width:24px;height:24px}
+h3{font-size:27px;font-weight:800;line-height:1.2;color:var(--text)}
+.tag{font-weight:700;color:var(--accent);margin:4px 0 10px}
+.desc{color:var(--muted);flex:1}
+.soon{font-size:16px;margin-top:12px}
+.links{display:flex;gap:10px;margin-top:24px}
+.links a{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;background:var(--chip);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.links a:hover{background:var(--accent);color:#fff}
+.links .i{width:23px;height:23px}
+[data-tip]{position:relative}
+[data-tip]:hover:after,[data-tip]:focus-visible:after{content:attr(data-tip);position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--text);color:#fff;font:500 15px "Atkinson Hyperlegible Next",sans-serif;letter-spacing:.02em;padding:7px 12px;border-radius:10px;pointer-events:none;z-index:3;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.gh[data-tip]:hover:after,.gh[data-tip]:focus-visible:after{left:auto;right:0;transform:none}
+footer{padding:72px 0 56px;color:var(--muted);font-size:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .card article{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+ .card article:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(36,58,96,.1),0 4px 8px rgba(36,58,96,.05),0 26px 48px -24px rgba(36,58,96,.5)}
+ .card article:hover .ai{transform:rotate(-3deg) scale(1.04)} .ai{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+ .links a{transition:transform .2s,background .2s,color .2s} .links a:hover{transform:translateY(-2px)}
+ .s1,.s2,.s3{animation:rise .8s cubic-bezier(.2,.8,.2,1) both} .s2{animation-delay:.25s} .s3{animation-delay:.5s}
+ .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+ .js .reveal.in{opacity:1;transform:none}
+ @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+@media(max-width:600px){.wrap{padding:0 18px}.card article{padding:24px}h3{font-size:24px}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
     <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
     <symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></g></symbol>
   </svg>
-
-  <header>
-    <div class="avatar">🪿</div>
-    <h1>Paul <span>Walsh</span></h1>
-    <p class="tagline">Software Engineer &amp; weekend app builder</p>
-    <span class="location">📍 Ireland</span>
-  </header>
-
-  <main>
-    <div class="about">
-      <strong>Hey there.</strong> I'm a software engineer based in Ireland. Outside of my day job I enjoy building small, focused apps — mostly things I'd actually want to use myself. A lot of them end up being powerlifting related, with the odd calm puzzle or party game in the mix. These are a few personal projects I've shipped or am working on. Nothing groundbreaking, just useful little tools built with care.
-    </div>
-
-    <section>
-      <h2>Projects</h2>
-      <div class="projects">
-
-        <div class="card">
-          <div class="card-header">
-            <img class="app-icon" src="icons/zenblocks.png" alt="" width="40" height="40">
-            <h3>Zen Blocks</h3>
-          </div>
-          <p>No winning. No losing. Just blocks. A calm block puzzle with no game over: drag pieces onto the board, fill rows and columns, and watch them clear to a gentle tune while the scene slowly drifts from dawn to rain, forest, snow and night. No ads, no tracking. iPhone and iPad version coming soon.</p>
-          <div class="card-footer">
-            <div style="display:flex;gap:6px;">
-              <a class="badge android" href="https://play.google.com/store/apps/details?id=com.gooseco.zenblocks" target="_blank" title="Get it on Google Play" aria-label="Android (Google Play)"><svg class="icon"><use href="#i-android"/></svg></a>
-            </div>
-            <a class="card-link" href="https://github.com/gooseyirl/zenblocks" target="_blank" title="View on GitHub" aria-label="View on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <img class="app-icon" src="icons/thechancer.png" alt="" width="40" height="40">
-            <h3>The Chancer</h3>
-          </div>
-          <p>One word. One bluffer. Find them. A pass-and-play party game for one phone and 3 to 20 players: everyone sees the secret word except the Chancer, who has to bluff their way through. Say one word each, vote, and see if you caught them. No ads, no accounts. iPhone version coming soon.</p>
-          <div class="card-footer">
-            <div style="display:flex;gap:6px;">
-              <a class="badge android" href="https://play.google.com/store/apps/details?id=com.gooseco.thechancer" target="_blank" title="Get it on Google Play" aria-label="Android (Google Play)"><svg class="icon"><use href="#i-android"/></svg></a>
-            </div>
-            <a class="card-link" href="https://github.com/gooseyirl/the-chancer" target="_blank" title="View on GitHub" aria-label="View on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <img class="app-icon" src="icons/maxout.png" alt="" width="40" height="40">
-            <h3>Max Out: 1RM &amp; RPE Calculator</h3>
-          </div>
-          <p>Formerly E1RM Calculator. Work out your estimated one-rep max from the weight, reps and RPE of a set, then plan your working sets with the built-in Sets Planner. Available on Android and iOS.</p>
-          <div class="card-footer">
-            <div style="display:flex;gap:6px;">
-              <a class="badge android" href="https://play.google.com/store/apps/details?id=com.e1rm.calculator" target="_blank" title="Get it on Google Play" aria-label="Android (Google Play)"><svg class="icon"><use href="#i-android"/></svg></a>
-              <a class="badge ios" href="https://apps.apple.com/app/max-out-1rm-rpe-calculator/id6759536865" target="_blank" title="Download on the App Store" aria-label="iOS (App Store)"><svg class="icon"><use href="#i-apple"/></svg></a>
-            </div>
-            <a class="card-link" href="https://github.com/gooseyirl/e1rm-calculator" target="_blank" title="View on GitHub" aria-label="View on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <img class="app-icon" src="icons/myliftsquad.png" alt="" width="40" height="40">
-            <h3>My Lift Squad</h3>
-          </div>
-          <p>Track your favourite powerlifters in one place. Group athletes into squads, see their SBD bests and competition history from OpenPowerlifting — great for coaches and fans at meets. The web tool builds a squad straight from a LiftingCast or IrishPF meet URL and hands you a shareable import code for the app.</p>
-          <div class="card-footer">
-            <div style="display:flex;gap:6px;">
-              <a class="badge web" href="https://myliftsquad.com/" target="_blank" title="Open the web app" aria-label="Web app"><svg class="icon"><use href="#i-web"/></svg></a>
-              <a class="badge android" href="https://play.google.com/store/apps/details?id=com.gooseco.myliftsquad" target="_blank" title="Get it on Google Play" aria-label="Android (Google Play)"><svg class="icon"><use href="#i-android"/></svg></a>
-              <a class="badge ios" href="https://apps.apple.com/app/my-lift-squad/id6761733581" target="_blank" title="Download on the App Store" aria-label="iOS (App Store)"><svg class="icon"><use href="#i-apple"/></svg></a>
-            </div>
-            <a class="card-link" href="https://github.com/gooseyirl/my-lift-squad" target="_blank" title="View on GitHub" aria-label="View on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-icon">📕</span>
-            <h3>Page-Lifters Book Club</h3>
-          </div>
-          <p>The reading list, the verdicts and the scores from our book club. Every book gets a card-catalogue entry with its cover, who picked it and everyone's ratings, and the scores and synopses from Goodreads and Hardcover update themselves.</p>
-          <div class="card-footer">
-            <div style="display:flex;gap:6px;">
-              <a class="badge web" href="https://page-lifters.com/" target="_blank" title="Open the web app" aria-label="Web app"><svg class="icon"><use href="#i-web"/></svg></a>
-            </div>
-            <a class="card-link" href="https://github.com/gooseyirl/page-lifters" target="_blank" title="View on GitHub" aria-label="View on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <img class="app-icon" src="icons/rulesquiz.png" alt="" width="40" height="40">
-            <h3>Powerlifting Rules Quiz</h3>
-          </div>
-          <p>A quiz to test your knowledge of the IPF Technical Rules Book. Every answer quotes the rule it came from and links to that page of the official rulebook. Play in your browser, or install on Android and iOS.</p>
-          <div class="card-footer">
-            <div style="display:flex;gap:6px;">
-              <a class="badge web" href="/powerlifting-rules-quiz/" title="Open the web app" aria-label="Web app"><svg class="icon"><use href="#i-web"/></svg></a>
-              <a class="badge android" href="https://play.google.com/store/apps/details?id=com.gooseco.technicalrulesquiz" target="_blank" title="Get it on Google Play" aria-label="Android (Google Play)"><svg class="icon"><use href="#i-android"/></svg></a>
-              <a class="badge ios" href="https://apps.apple.com/app/powerlifting-rules-quiz/id6762290962" target="_blank" title="Download on the App Store" aria-label="iOS (App Store)"><svg class="icon"><use href="#i-apple"/></svg></a>
-            </div>
-            <a class="card-link" href="https://github.com/gooseyirl/powerlifting-rules-quiz" target="_blank" title="View on GitHub" aria-label="View on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-icon">🃏</span>
-            <h3>Gotch Bible</h3>
-          </div>
-          <p>The ultimate deck of cards workout app. Draw a card, do the exercise — simple, brutal, effective. Based on the classic Karl Gotch Bible training method.</p>
-          <div class="card-footer">
-            <a class="badge android" href="https://play.google.com/store/apps/details?id=com.gooseco.gotchbible" target="_blank" title="Get it on Google Play" aria-label="Android (Google Play)"><svg class="icon"><use href="#i-android"/></svg></a>
-            <a class="card-link" href="https://github.com/gooseyirl/gotch-bible-app" target="_blank" title="View on GitHub" aria-label="View on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>Built by Paul Walsh · <a href="https://github.com/gooseyirl" target="_blank">github.com/GooseyIRL</a></p>
-  </footer>
-
-</body>
-</html>
+<a class="skip" href="#apps">Skip to the apps</a>
+<div class="wrap"><nav aria-label="Site"><a class="brand" href="/"><img class="goose" src="icons/goose.svg" alt="" width="44" height="44"><span>GooseyIRL</span></a><a class="navgh" href="https://github.com/gooseyirl" aria-label="GooseyIRL on GitHub" data-tip="GitHub"><svg class="i"><use href="#i-github"/></svg></a></nav>
+<header class="hero"><span class="hi s1">Hi, I'm Paul.</span><h1 class="s1">Simple websites and apps, made for people.</h1><p class="s2">I build simple websites and apps that are focused on people and built with privacy in mind: a couple of games, some training tools, and a site for my book club. The apps are published under GooseCo.</p></header>
+<main id="apps" class="s3"><h2>The apps</h2><ul class="grid"><li class="card reveal"><article aria-labelledby="h-zenblocks"><div class="top"><img class="ai" src="icons/zenblocks.png" alt="" width="72" height="72"><a class="gh" href="https://github.com/gooseyirl/zenblocks" aria-label="Zen Blocks source code on GitHub" data-tip="Source code on GitHub"><svg class="i"><use href="#i-github"/></svg></a></div>
+<h3 id="h-zenblocks">Zen Blocks</h3><p class="tag">No winning. No losing. Just blocks.</p><p class="desc">A calm block puzzle with no game over. Fill rows and columns and they clear to a gentle tune while the scene drifts from dawn to rain, forest, snow and night.</p><p class="soon"><strong>Coming soon:</strong> iPhone and iPad</p>
+<ul class="links" aria-label="Get Zen Blocks"><li><a href="https://play.google.com/store/apps/details?id=com.gooseco.zenblocks" aria-label="Zen Blocks: Get it on Google Play" data-tip="Get it on Google Play"><svg class="i"><use href="#i-android"/></svg></a></li></ul></article></li><li class="card reveal"><article aria-labelledby="h-thechancer"><div class="top"><img class="ai" src="icons/thechancer.png" alt="" width="72" height="72"><a class="gh" href="https://github.com/gooseyirl/the-chancer" aria-label="The Chancer source code on GitHub" data-tip="Source code on GitHub"><svg class="i"><use href="#i-github"/></svg></a></div>
+<h3 id="h-thechancer">The Chancer</h3><p class="tag">One word. One bluffer. Find them.</p><p class="desc">Pass-and-play for one phone and 3 to 20 players. Everyone sees the secret word except the Chancer, who has to bluff. Say one word each, vote, and see if you caught them.</p><p class="soon"><strong>Coming soon:</strong> iPhone</p>
+<ul class="links" aria-label="Get The Chancer"><li><a href="https://play.google.com/store/apps/details?id=com.gooseco.thechancer" aria-label="The Chancer: Get it on Google Play" data-tip="Get it on Google Play"><svg class="i"><use href="#i-android"/></svg></a></li></ul></article></li><li class="card reveal"><article aria-labelledby="h-maxout"><div class="top"><img class="ai" src="icons/maxout.png" alt="" width="72" height="72"><a class="gh" href="https://github.com/gooseyirl/e1rm-calculator" aria-label="Max Out source code on GitHub" data-tip="Source code on GitHub"><svg class="i"><use href="#i-github"/></svg></a></div>
+<h3 id="h-maxout">Max Out</h3><p class="tag">1RM and RPE calculator.</p><p class="desc">Estimate your one-rep max from the weight, reps and RPE of a set, then plan working sets with the Sets Planner. Formerly E1RM Calculator.</p>
+<ul class="links" aria-label="Get Max Out"><li><a href="https://play.google.com/store/apps/details?id=com.e1rm.calculator" aria-label="Max Out: Get it on Google Play" data-tip="Get it on Google Play"><svg class="i"><use href="#i-android"/></svg></a></li><li><a href="https://apps.apple.com/app/max-out-1rm-rpe-calculator/id6759536865" aria-label="Max Out: Download on the App Store" data-tip="Download on the App Store"><svg class="i"><use href="#i-apple"/></svg></a></li></ul></article></li><li class="card reveal"><article aria-labelledby="h-myliftsquad"><div class="top"><img class="ai" src="icons/myliftsquad.png" alt="" width="72" height="72"><a class="gh" href="https://github.com/gooseyirl/my-lift-squad" aria-label="My Lift Squad source code on GitHub" data-tip="Source code on GitHub"><svg class="i"><use href="#i-github"/></svg></a></div>
+<h3 id="h-myliftsquad">My Lift Squad</h3><p class="tag">Follow your lifters.</p><p class="desc">Group powerlifters into squads and see their SBD bests and meet history from OpenPowerlifting. The web tool builds a squad from a LiftingCast or IrishPF meet link.</p>
+<ul class="links" aria-label="Get My Lift Squad"><li><a href="https://myliftsquad.com/" aria-label="My Lift Squad: Open on the web" data-tip="Open on the web"><svg class="i"><use href="#i-web"/></svg></a></li><li><a href="https://play.google.com/store/apps/details?id=com.gooseco.myliftsquad" aria-label="My Lift Squad: Get it on Google Play" data-tip="Get it on Google Play"><svg class="i"><use href="#i-android"/></svg></a></li><li><a href="https://apps.apple.com/app/my-lift-squad/id6761733581" aria-label="My Lift Squad: Download on the App Store" data-tip="Download on the App Store"><svg class="i"><use href="#i-apple"/></svg></a></li></ul></article></li><li class="card reveal"><article aria-labelledby="h-pagelifters"><div class="top"><span class="ai glyph" aria-hidden="true">📕</span><a class="gh" href="https://github.com/gooseyirl/page-lifters" aria-label="Page-Lifters Book Club source code on GitHub" data-tip="Source code on GitHub"><svg class="i"><use href="#i-github"/></svg></a></div>
+<h3 id="h-pagelifters">Page-Lifters Book Club</h3><p class="tag">Our book club, scored.</p><p class="desc">The reading list, verdicts and scores from our book club. Every book gets a card-catalogue entry with its cover, who picked it and everyone's ratings.</p>
+<ul class="links" aria-label="Get Page-Lifters Book Club"><li><a href="https://page-lifters.com/" aria-label="Page-Lifters Book Club: Open on the web" data-tip="Open on the web"><svg class="i"><use href="#i-web"/></svg></a></li></ul></article></li><li class="card reveal"><article aria-labelledby="h-rulesquiz"><div class="top"><img class="ai" src="icons/rulesquiz.png" alt="" width="72" height="72"><a class="gh" href="https://github.com/gooseyirl/powerlifting-rules-quiz" aria-label="Powerlifting Rules Quiz source code on GitHub" data-tip="Source code on GitHub"><svg class="i"><use href="#i-github"/></svg></a></div>
+<h3 id="h-rulesquiz">Powerlifting Rules Quiz</h3><p class="tag">Know the rulebook.</p><p class="desc">Test yourself on the IPF Technical Rules. Every answer quotes the rule it came from and links to that page of the official rulebook.</p>
+<ul class="links" aria-label="Get Powerlifting Rules Quiz"><li><a href="/powerlifting-rules-quiz/" aria-label="Powerlifting Rules Quiz: Open on the web" data-tip="Open on the web"><svg class="i"><use href="#i-web"/></svg></a></li><li><a href="https://play.google.com/store/apps/details?id=com.gooseco.technicalrulesquiz" aria-label="Powerlifting Rules Quiz: Get it on Google Play" data-tip="Get it on Google Play"><svg class="i"><use href="#i-android"/></svg></a></li><li><a href="https://apps.apple.com/app/powerlifting-rules-quiz/id6762290962" aria-label="Powerlifting Rules Quiz: Download on the App Store" data-tip="Download on the App Store"><svg class="i"><use href="#i-apple"/></svg></a></li></ul></article></li><li class="card reveal"><article aria-labelledby="h-gotch"><div class="top"><span class="ai glyph" aria-hidden="true">🃏</span><a class="gh" href="https://github.com/gooseyirl/gotch-bible-app" aria-label="Gotch Bible source code on GitHub" data-tip="Source code on GitHub"><svg class="i"><use href="#i-github"/></svg></a></div>
+<h3 id="h-gotch">Gotch Bible</h3><p class="tag">A deck of cards. 364 reps.</p><p class="desc">Karl Gotch's deck-of-cards workout. Each suit is an exercise and each card is the reps. Draw, do it, go again.</p>
+<ul class="links" aria-label="Get Gotch Bible"><li><a href="https://play.google.com/store/apps/details?id=com.gooseco.gotchbible" aria-label="Gotch Bible: Get it on Google Play" data-tip="Get it on Google Play"><svg class="i"><use href="#i-android"/></svg></a></li></ul></article></li></ul></main>
+<footer><p>Made in Ireland by Paul. Apps published as GooseCo.</p><p><a href="https://github.com/gooseyirl">Code on GitHub</a></p></footer>
+</div></body></html>
